@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { thumb } from '../lib/youtube';
+interface Props { entry: CollectionEntry<'cases'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const no = String(d.caseNumber).padStart(2, '0');
+---
+<a class="folder" href={`/cases/${entry.id}/`} data-tab={`CASE ${no}`}>
+  <span class="stamp">{d.scamType.split('/')[0].trim()}</span>
+  <img src={thumb(d.youtubeId)} alt="" loading="lazy" width="480" height="270" />
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  <div class="meta mono"><span>{d.person}</span><span>{d.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span></div>
+</a>

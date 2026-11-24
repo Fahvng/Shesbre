@@ -1,0 +1,14 @@
+# Rebuilds the site every morning so new YouTube uploads appear automatically.
+# Setup: in Cloudflare Pages > Settings > Builds > Deploy hooks, create a hook,
+# then save its URL as the GitHub secret CF_DEPLOY_HOOK.
+name: Daily refresh
+on:
+  schedule:
+    - cron: '0 13 * * *'   # 8am US Eastern
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK }}"

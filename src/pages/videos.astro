@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getVideos, thumb } from '../lib/youtube';
+const videos = await getVideos();
+const fmt = (s: string) => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<Base title="Watch: latest episodes and clips" description="The newest ShesBre episodes and clips, updated automatically from YouTube.">
+  <div class="wrap page-head">
+    <span class="label" style="color:var(--plum)">Updated every day from YouTube</span>
+    <h1>Watch</h1>
+    <p><a class="btn solid" href={site.youtubeUrl + '?sub_confirmation=1'}>Subscribe on YouTube</a></p>
+  </div>
+  <div class="wrap list-grid">
+    {videos.map((v) => (
+      <a class="vid" href={v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`}>
+        <img src={thumb(v.id)} alt="" loading="lazy" width="480" height="360" />
+        <h3>{v.title}</h3>
+        <span class="mono">{v.short ? 'Clip' : 'Episode'} · {fmt(v.published)}</span>
+      </a>
+    ))}
+  </div>
+</Base>

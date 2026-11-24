@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Send Bre your story" description="Not sure who you're really talking to online? Send your story to Bre. Some become episodes of Who Am I Talking To?">
+  <div class="wrap page-head">
+    <span class="label" style="color:var(--plum)">Who Am I Talking To?</span>
+    <h1>Send me your story</h1>
+    <p class="lede" style="max-width:36em">Tell me who you're talking to, how you met, and what feels off. Screenshots help. You decide whether your name is shared.</p>
+  </div>
+  <div class="wrap article">
+    <div>
+      <iframe
+        title="Story submission form"
+        src={site.storyFormUrl}
+        style="width:100%;min-height:900px;border:1.5px solid var(--ink);background:#fff"
+        loading="lazy"
+      ></iframe>
+      <p class="mono" style="margin-top:12px">Form not loading? <a href={site.storyFormUrl}>Open it in a new tab</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+    <aside class="file-card">
+      <span class="label" style="color:var(--pen)">Before you send</span>
+      <ul class="redflag-list" style="margin-top:8px">
+        <li>Don't send any more money while you wait.</li>
+        <li>Save the messages and photos.</li>
+        <li>Lost money? Report it at <a href="https://www.ic3.gov">IC3.gov</a> and <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a>.</li>
+      </ul>
+    </aside>
+  </div>
+</Base>

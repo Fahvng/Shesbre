@@ -1,0 +1,114 @@
+---
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'video.episode';
+  jsonLd?: Record<string, unknown>[];
+}
+const {
+  title,
+  description = `${site.showName} with Bre. Romance scam, catfish and fake-profile investigations, plus plain-English guides to check who you're really talking to.`,
+  image = '/og-default.png',
+  type = 'website',
+  jsonLd = [],
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} · ${site.showName} | Romance scam & catfish investigations`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const path = Astro.url.pathname;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#bre`,
+  name: 'Breanne',
+  alternateName: 'ShesBre',
+  jobTitle: 'Online scam researcher and investigator',
+  description: site.intro,
+  email: site.email,
+  url: site.url,
+  sameAs: [site.youtubeUrl, site.showChannelUrl, site.instagramUrl, site.facebookUrl, site.tiktokUrl],
+};
+const nav = [
+  ['/cases/', 'Case files'],
+  ['/guides/', 'Red flags'],
+  ['/videos/', 'Watch'],
+  ['/about/', 'About Bre'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#efe7da" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;600&family=Reenie+Beanie&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  {site.analyticsToken && (
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
+  )}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a href="/" class="wordmark" aria-label="ShesBre home">
+      Shes<span>Bre</span>
+      <small class="hand">who am I talking to?</small>
+    </a>
+    <nav aria-label="Main">
+      {nav.map(([href, label]) => (
+        <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+      ))}
+      <a href="/submit/" class="nav-cta">Send your story</a>
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-mark">Shes<span>Bre</span></p>
+        <p class="hand footer-note">{site.signoff}</p>
+      </div>
+      <div class="footer-cols">
+        <ul>
+          <li><a href="/cases/">Case files</a></li>
+          <li><a href="/guides/">Red flags &amp; guides</a></li>
+          <li><a href="/videos/">All videos</a></li>
+          <li><a href="/submit/">Send your story</a></li>
+        </ul>
+        <ul>
+          <li><a href={site.youtubeUrl} rel="me">YouTube</a></li>
+          <li><a href={site.tiktokUrl} rel="me">TikTok</a></li>
+          <li><a href={site.instagramUrl} rel="me">Instagram</a></li>
+          <li><a href={site.facebookUrl} rel="me">Facebook</a></li>
+          <li><a href={site.coffeeUrl}>Buy Bre a coffee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      Lost money? Report it to <a href="https://www.ic3.gov">IC3.gov</a> and <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a>.
+      Stories are shared with permission; names may be changed. © {new Date().getFullYear()} ShesBre.
+    </p>
+  </footer>
+</body>
+</html>

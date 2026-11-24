@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => !g.data.draft);
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const url = new URL(`/guides/${entry.id}/`, site.url).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    dateModified: d.updated.toISOString(),
+    author: { '@id': `${site.url}/#bre` },
+    mainEntityOfPage: url,
+  },
+  ...(d.faq.length
+    ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+    : []),
+];
+---
+<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <div class="wrap page-head">
+    <p class="crumbs mono"><a href="/guides/">Red flags &amp; guides</a> / Updated {d.updated.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</p>
+    <h1 style="max-width:16em">{d.title}</h1>
+  </div>
+  <div class="wrap article">
+    <article class="prose">
+      <p class="answer"><span class="label">The short answer</span>{d.answer}</p>
+      <Content />
+      {d.faq.length > 0 && (
+        <>
+          <h2>Common questions</h2>
+          <div class="faq">{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        </>
+      )}
+    </article>
+    <aside class="file-card">
+      <span class="label" style="color:var(--pen)">Written by</span>
+      <p style="margin:6px 0 0"><strong>Bre</strong>, host of <em>{site.showName}</em>. She investigates suspicious online relationships, fake profiles and romance scams.</p>
+      <p style="margin-top:18px"><a class="btn" href="/submit/">Ask Bre about a profile</a></p>
+    </aside>
+  </div>
+</Base>

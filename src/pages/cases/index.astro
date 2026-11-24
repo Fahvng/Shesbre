@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseFolder from '../../components/CaseFolder.astro';
+import { getCollection } from 'astro:content';
+const cases = (await getCollection('cases', (c) => !c.data.draft)).sort((a, b) => b.data.caseNumber - a.data.caseNumber);
+---
+<Base title="Case files: real romance scam & catfish investigations" description="Every Who Am I Talking To? investigation in one place: who the profile claimed to be, the red flags, and what Bre could verify.">
+  <div class="wrap page-head">
+    <span class="label" style="color:var(--plum)">Who Am I Talking To?</span>
+    <h1>Case files</h1>
+    <p class="lede" style="max-width:36em">Real people, real profiles, real red flags. Each file has the episode, the warning signs, and the questions people ask most.</p>
+  </div>
+  <div class="wrap folders" style="padding-bottom:72px">
+    {cases.map((c) => <CaseFolder entry={c} />)}
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) => +b.data.updated - +a.data.updated);
+---
+<Base title="Red flags & guides: how to spot a romance scam" description="Plain-English guides to spotting romance scams and catfish profiles, from the same checks Bre uses on Who Am I Talking To?">
+  <div class="wrap page-head">
+    <span class="label" style="color:var(--plum)">Check before you trust</span>
+    <h1>Red flags &amp; guides</h1>
+  </div>
+  <div class="wrap" style="padding-bottom:72px;max-width:860px;margin-left:max(20px, calc((100vw - var(--wrap))/2))">
+    {guides.map((g, i) => (
+      <a class="guide-row" href={`/guides/${g.id}/`}>
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <div><h2>{g.data.title}</h2><p style="color:var(--ink-2);margin:0">{g.data.description}</p></div>
+      </a>
+    ))}
+  </div>
+</Base>

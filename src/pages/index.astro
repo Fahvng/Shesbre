@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseFolder from '../components/CaseFolder.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+import { getVideos, thumb } from '../lib/youtube';
+
+const cases = (await getCollection('cases', (c) => !c.data.draft)).sort((a, b) => b.data.caseNumber - a.data.caseNumber);
+const videos = await getVideos();
+const longform = videos.filter((v) => !v.short);
+const shorts = videos.filter((v) => v.short).slice(0, 8);
+const latest = longform[0];
+const second = longform[1];
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${site.name}: ${site.showName}`,
+  url: site.url,
+  publisher: { '@id': `${site.url}/#bre` },
+};
+---
+<Base jsonLd={[website]}>
+  <section class="hero wrap">
+    <div>
+      <span class="label kicker">A ShesBre series · romance scams, catfish &amp; fake profiles</span>
+      <h1>
+        <span class="circled">Who<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 18 C 80 2, 175 6, 190 45 C 200 80, 120 98, 60 92 C 10 86, 2 55, 18 32 C 28 20, 50 12, 70 10" fill="none" stroke="#c0262d" stroke-width="3" stroke-linecap="round"/></svg></span>&nbsp;am I really talking to?
+      </h1>
+      <p class="lede">{site.intro}</p>
+      <div class="actions">
+        {latest && <a class="btn solid" href={`https://www.youtube.com/watch?v=${latest.id}`}>▶ Watch the newest case</a>}
+        <a class="btn" href="/submit/">Ask Bre to look into someone</a>
+      </div>
+    </div>
+    <div class="evidence" aria-hidden="true">
+      {latest && (
+        <a class="polaroid p1" href={`https://www.youtube.com/watch?v=${latest.id}`} tabindex="-1">
+          <span class="tape"></span>
+          <img src={thumb(latest.id)} alt="" width="480" height="360" />
+          <span class="hand">newest · {latest.title.slice(0, 26)}…</span>
+        </a>
+      )}
+      {second && (
+        <a class="polaroid p2" href={`https://www.youtube.com/watch?v=${second.id}`} tabindex="-1">
+          <span class="tape"></span>
+          <img src={thumb(second.id)} alt="" width="480" height="360" />
+          <span class="hand">{second.title.slice(0, 18)}…</span>
+        </a>
+      )}
+      <div class="sticky hand">if it feels off, it probably is. look into it!</div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="cases-h">
+    <div class="section-head">
+      <h2 id="cases-h">Open case files</h2>
+      <a href="/cases/">All cases →</a>
+    </div>
+    <div class="folders">
+      {cases.slice(0, 3).map((c) => <CaseFolder entry={c} />)}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="flags-h">
+    <div class="about-strip">
+      <div>
+        <span class="label" style="color:var(--plum)">Before you send anything</span>
+        <h2 id="flags-h">The red flags I see in almost every case</h2>
+        <p>These come up again and again, whether it's a "UN surgeon", a soldier overseas, or someone you've talked to for ten years. If you can tick three of them, stop and verify.</p>
+        <a class="btn" href="/guides/romance-scam-red-flags/">Read all 12 red flags</a>
+      </div>
+      <div class="flags">
+        <ol>
+          <li>They can never do a <mark>live</mark> video call.</li>
+          <li>Their job keeps them overseas.</li>
+          <li>"Soulmate" in a few weeks.</li>
+          <li>They want you off the dating app.</li>
+          <li>A sudden crisis that needs money.</li>
+          <li>Gift cards, crypto, or "hold this for me".</li>
+          <li>A friend or lawyer calls to vouch.</li>
+        </ol>
+        <span class="hand">sound familiar?</span>
+      </div>
+    </div>
+  </section>
+
+  {shorts.length > 0 && (
+    <section class="section wrap" aria-labelledby="shorts-h">
+      <div class="section-head">
+        <h2 id="shorts-h">Quick clips</h2>
+        <a href={site.youtubeUrl + '/shorts'}>More on YouTube →</a>
+      </div>
+      <div class="shorts">
+        {shorts.map((s) => (
+          <a class="short" href={`https://www.youtube.com/shorts/${s.id}`}>
+            <div class="frame"><img src={thumb(s.id)} alt="" loading="lazy" width="480" height="360" /></div>
+            <p>{s.title}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap" aria-labelledby="about-h">
+    <div class="about-strip">
+      <p class="pullquote">"Trust your instincts. If something feels off, <em>look into it</em>."</p>
+      <!-- DRAFT copy: Bre to rewrite in her own words -->
+      <div class="letter">
+        <h2 id="about-h" class="label" style="font-family:var(--mono);font-size:.8rem">A note from Bre</h2>
+        <p>I'm a mom of three, a researcher, and co-host of CatfishedOnline. People send me the profile, the photos, the screenshots, and I follow the trail as far as it goes.</p>
+        <p>Every case on this site is a real person who was brave enough to ask.</p>
+        <span class="hand sig">— Bre 💋</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <h2>Something feel off about someone you're talking to?</h2>
+        <p>Send me your story. I read every one, and some become episodes of <em>{site.showName}</em>. You choose whether your name is used.</p>
+      </div>
+      <div>
+        <a class="btn solid" href="/submit/">Send your story</a>
+        <p style="margin-top:18px"><span class="hand note">or email {site.email}</span></p>
+      </div>
+    </div>
+  </section>
+</Base>

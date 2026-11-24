@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="About Bre" description="Bre is a mom of three, researcher, co-host of CatfishedOnline, and host of Who Am I Talking To?, where she investigates romance scams and fake profiles.">
+  <div class="wrap page-head">
+    <span class="label" style="color:var(--plum)">About</span>
+    <h1>Hi, I'm Bre.</h1>
+  </div>
+  <!-- DRAFT copy built from Bre's public channel bio. Bre to rewrite in her own words and add a photo. -->
+  <div class="wrap about-strip" style="padding-bottom:72px;align-items:start">
+    <div class="letter">
+      <p>I'm a mother of three, a researcher and investigator, and co-host of CatfishedOnline.</p>
+      <p>On <em>{site.showName}</em> I take a behind-the-scenes look at the online scams, catfish cases, fake profiles and internet mysteries I come across while helping people uncover the truth.</p>
+      <p>Day-in-the-life investigations, scam breakdowns, and plenty of digital detective work, so that the next person spots it sooner.</p>
+      <span class="hand sig">— Bre 💋</span>
+    </div>
+    <div>
+      <p class="pullquote">"{site.signoff}"</p>
+      <p><a class="btn" href={site.coffeeUrl}>☕ Buy Bre a coffee</a></p>
+      <p class="mono" style="margin-top:28px">Press &amp; collaborations: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </div>
+</Base>
