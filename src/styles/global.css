@@ -29,7 +29,7 @@ body {
   font: 400 1.0625rem/1.65 var(--serif);
   overflow-x: hidden;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: var(--pen); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--pen); }
 :focus-visible { outline: 2px dashed var(--pen); outline-offset: 3px; }
