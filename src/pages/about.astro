@@ -16,6 +16,11 @@ import site from '../data/site.json';
       <span class="hand sig">— Bre 💋</span>
     </div>
     <div>
+      <figure class="host-photo" style="max-width:340px;margin-bottom:36px">
+        <span class="tape"></span>
+        <img src={site.hostPhoto} alt="Bre, host of Who Am I Talking To?" width="520" height="650" />
+        <figcaption class="hand">Bre 💜</figcaption>
+      </figure>
       <p class="pullquote">"{site.signoff}"</p>
       <p><a class="btn" href={site.coffeeUrl}>☕ Buy Bre a coffee</a></p>
       <p class="mono" style="margin-top:28px">Press &amp; collaborations: <a href={`mailto:${site.email}`}>{site.email}</a></p>

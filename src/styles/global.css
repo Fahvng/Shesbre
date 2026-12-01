@@ -47,9 +47,9 @@ mark, .hi { background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, va
 
 /* masthead */
 .masthead { max-width: var(--wrap); margin: 0 auto; padding: 22px 20px 14px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.wordmark { font-family: var(--display); font-size: 2rem; text-decoration: none; line-height: 1; position: relative; padding-bottom: 6px; }
-.wordmark span { color: var(--plum); }
-.wordmark small { display: block; font-size: 1.15rem; color: var(--pen); transform: rotate(-3deg) translate(14px, 2px); }
+.wordmark { text-decoration: none; line-height: 1; position: relative; display: block; }
+.wordmark img { width: 168px; height: auto; }
+.wordmark small { display: block; font-size: 1.15rem; color: var(--pen); transform: rotate(-3deg) translate(22px, 0); margin-top: 2px; }
 .masthead nav { display: flex; gap: 6px 22px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: .82rem; letter-spacing: .04em; }
 .masthead nav a { text-decoration: none; padding: 4px 0; }
 .masthead nav a[aria-current] { text-decoration: underline wavy var(--pen); text-underline-offset: 6px; }
@@ -120,6 +120,13 @@ mark, .hi { background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, va
 .pullquote { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; }
 .pullquote em { font-style: normal; color: var(--pen); }
 
+/* host photo */
+.host { grid-template-columns: .75fr 1.25fr; align-items: center; }
+.host-photo { position: relative; margin: 0; background: #fffdf8; padding: 14px 14px 56px; transform: rotate(-2.5deg); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 18px 34px -14px rgba(40,25,10,.5); width: 100%; max-width: 380px; justify-self: center; }
+.host-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.host-photo figcaption { position: absolute; left: 18px; bottom: 14px; font-size: 1.8rem; color: var(--plum); }
+.host .pullquote { margin-bottom: 28px; }
+
 /* submit band */
 .band { background: var(--plum); color: var(--card); padding: 64px 0; position: relative; overflow: hidden; }
 .band h2 { color: #fff; }
@@ -171,8 +178,7 @@ mark, .hi { background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, va
 /* footer */
 .footer { border-top: 2px solid var(--ink); margin-top: 0; padding: 40px 20px 28px; background: var(--paper-2); }
 .footer-inner { max-width: var(--wrap); margin: 0 auto; display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-.footer-mark { font-family: var(--display); font-size: 1.8rem; margin: 0; }
-.footer-mark span { color: var(--plum); }
+.footer-logo { width: 140px; height: auto; margin-bottom: 6px; }
 .footer-note { font-size: 1.6rem; color: var(--pen); }
 .footer-cols { display: flex; gap: 56px; }
 .footer ul { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: .82rem; line-height: 2.1; }
@@ -187,6 +193,7 @@ mark, .hi { background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, va
   .sticky { width: 140px; font-size: 1.3rem; bottom: 4%; }
   .folders, .list-grid { grid-template-columns: 1fr; }
   .file-card { position: static; }
+  .host-photo { max-width: 300px; }
   .footer-cols { gap: 32px; }
   .flags { padding: 26px 18px; }
   .flags::before { left: 40px; }

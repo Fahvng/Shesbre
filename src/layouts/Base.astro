@@ -32,6 +32,7 @@ const person = {
   description: site.intro,
   email: site.email,
   url: site.url,
+  image: new URL(site.hostPhoto, site.url).href,
   sameAs: [site.youtubeUrl, site.showChannelUrl, site.instagramUrl, site.facebookUrl, site.tiktokUrl],
 };
 const nav = [
@@ -72,7 +73,7 @@ const nav = [
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <a href="/" class="wordmark" aria-label="ShesBre home">
-      Shes<span>Bre</span>
+      <img src={site.logo} alt="shesbre" width="652" height="277" />
       <small class="hand">who am I talking to?</small>
     </a>
     <nav aria-label="Main">
@@ -86,7 +87,7 @@ const nav = [
   <footer class="footer">
     <div class="footer-inner">
       <div>
-        <p class="footer-mark">Shes<span>Bre</span></p>
+        <img class="footer-logo" src={site.logo} alt="shesbre" width="652" height="277" loading="lazy" />
         <p class="hand footer-note">{site.signoff}</p>
       </div>
       <div class="footer-cols">

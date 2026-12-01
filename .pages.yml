@@ -59,6 +59,8 @@ content:
     path: src/data/site.json
     format: json
     fields:
+      - { name: hostPhoto, label: Photo of Bre, type: image }
+      - { name: logo, label: Logo, type: image }
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Intro on the home page, type: text }
       - { name: signoff, label: Sign-off line, type: string }

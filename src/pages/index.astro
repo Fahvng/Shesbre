@@ -103,14 +103,21 @@ const website = {
   )}
 
   <section class="section wrap" aria-labelledby="about-h">
-    <div class="about-strip">
-      <p class="pullquote">"Trust your instincts. If something feels off, <em>look into it</em>."</p>
+    <div class="about-strip host">
+      <figure class="host-photo">
+        <span class="tape"></span>
+        <img src={site.hostPhoto} alt="Bre, host of Who Am I Talking To?" width="520" height="650" loading="lazy" />
+        <figcaption class="hand">your host · Bre</figcaption>
+      </figure>
       <!-- DRAFT copy: Bre to rewrite in her own words -->
-      <div class="letter">
-        <h2 id="about-h" class="label" style="font-family:var(--mono);font-size:.8rem">A note from Bre</h2>
-        <p>I'm a mom of three, a researcher, and co-host of CatfishedOnline. People send me the profile, the photos, the screenshots, and I follow the trail as far as it goes.</p>
-        <p>Every case on this site is a real person who was brave enough to ask.</p>
-        <span class="hand sig">— Bre 💋</span>
+      <div>
+        <p class="pullquote">"Trust your instincts. If something feels off, <em>look into it</em>."</p>
+        <div class="letter">
+          <h2 id="about-h" class="label" style="font-family:var(--mono);font-size:.8rem">A note from Bre</h2>
+          <p>I'm a mom of three, a researcher, and co-host of CatfishedOnline. People send me the profile, the photos, the screenshots, and I follow the trail as far as it goes.</p>
+          <p>Every case on this site is a real person who was brave enough to ask.</p>
+          <span class="hand sig">— Bre 💋</span>
+        </div>
       </div>
     </div>
   </section>
