@@ -18,7 +18,7 @@ const decode = (s: string) =>
   s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 // "WAS IT MORGAN💔 Part 5 #youtubeshorts #awareness" -> "WAS IT MORGAN💔 Part 5"
-export const cleanTitle = (t: string) => t.replace(/(\s#[\p{L}\p{N}_]+)+\s*$/u, '').trim();
+export const cleanTitle = (t: string) => t.replace(/\s*#[\p{L}\p{N}_]+/gu, '').replace(/\s+/g, ' ').trim();
 
 let cache: Video[] | null = null;
 
